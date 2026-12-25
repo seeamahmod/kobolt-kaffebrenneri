@@ -107,10 +107,6 @@
     "width": 1400,
     "height": 764
   },
-  "v60-kit": {
-    "width": 1400,
-    "height": 1367
-  },
   "iced": {
     "width": 1400,
     "height": 1757
@@ -123,10 +119,6 @@
     "width": 1400,
     "height": 1867
   },
-  "portafilters": {
-    "width": 1400,
-    "height": 1854
-  },
   "origin-hands": {
     "width": 1400,
     "height": 2100
@@ -134,5 +126,37 @@
   "barista-bar": {
     "width": 1400,
     "height": 1055
+  },
+  "pour-over-kit": {
+    "width": 1400,
+    "height": 1050
+  },
+  "chemex": {
+    "width": 1400,
+    "height": 1050
+  },
+  "steel-dripper": {
+    "width": 1400,
+    "height": 1050
+  },
+  "cups-row": {
+    "width": 1920,
+    "height": 1450
+  },
+  "portafilters-row": {
+    "width": 1920,
+    "height": 1450
+  },
+  "carafe": {
+    "width": 1920,
+    "height": 1446
+  },
+  "bean-colours": {
+    "width": 1920,
+    "height": 1438
+  },
+  "black-cup": {
+    "width": 1920,
+    "height": 1440
   }
 }

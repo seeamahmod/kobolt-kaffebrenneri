@@ -8,7 +8,7 @@ export default function Guides() {
   return (
     <>
       <PageIntro here="Brew guides" title="Brew guides for light roast coffee">
-        <p>Six recipes from the bar, each with a calculator that scales it to your cup and a timer that tells you what to do next.</p>
+        <p>Eight recipes from the bar, each with a calculator that scales it to your cup and a timer that tells you what to do next.</p>
       </PageIntro>
       <section aria-label="All guides" className="wrap pb-18 md:pb-24 lg:pb-32">
         <ul className="border-t border-line">

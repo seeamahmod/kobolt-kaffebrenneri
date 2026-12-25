@@ -7,8 +7,12 @@ const files = import.meta.glob<string>("../assets/img/*.webp", { eager: true, qu
 /** Object-position for photos whose subject sits off centre, so no frame cuts it. */
 const focus: Partial<Record<ImageName, string>> = {
   iced: "50% 78%",
-  portafilters: "50% 40%",
-  "v60-kit": "50% 25%",
+  aeropress: "50% 40%",
+  barista: "50% 10%",
+  espresso: "50% 90%",
+  "origin-hands": "50% 57%",
+  "pour-over-kit": "50% 30%",
+  chemex: "50% 60%",
 };
 
 /** Full photo, its size, and the lighter phone version when there is one. */

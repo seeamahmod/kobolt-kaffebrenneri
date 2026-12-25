@@ -4,7 +4,7 @@ import { review } from "../data/home";
 export const Review = () => (
   <section data-section="10" className="bg-frost">
     <div className="section-y wrap grid items-center gap-10 md:grid-cols-[240px_1fr] md:gap-14 lg:grid-cols-[288px_1fr] lg:gap-24">
-      <Photo drift={0.8} name={review.image} alt="Henrik Solberg, smiling, in a navy knitted jumper" className="aspect-288/344 max-md:max-w-60" />
+      <Photo drift={0.97} name={review.image} alt="Henrik Solberg, smiling, in a navy knitted jumper" className="aspect-288/344 max-md:max-w-60" />
       <figure className="flex flex-col gap-7 lg:gap-9">
         <h2 className="eyebrow text-cobalt">{review.eyebrow}</h2>
         <blockquote className="font-serif text-[clamp(31px,3.4vw,48px)] leading-[1.14] tracking-[-0.01em]">{review.quote}</blockquote>

@@ -61,7 +61,7 @@ export const articles: Article[] = [
     date: "17 November 2026",
     iso: "2026-11-17",
     minutes: 3,
-    image: "cups",
+    image: "cups-row",
     alt: "Three white cups in a row holding whole beans, ground coffee and brewed coffee",
     summary: "Yes, you are supposed to slurp. A short guide for anyone who has thought about coming on a Saturday and then stayed home.",
     body: [
@@ -140,7 +140,7 @@ export const articles: Article[] = [
     date: "20 October 2026",
     iso: "2026-10-20",
     minutes: 3,
-    image: "portafilters",
+    image: "portafilters-row",
     alt: "Two portafilters on a white surface, one with whole beans and one with fine grounds",
     summary: "People ask which brewer we recommend. We answer with a question about their grinder, and we are sorry about that.",
     body: [
@@ -203,6 +203,129 @@ export const articles: Article[] = [
     related: [
       { label: "Serra Clara", to: "/coffees/serra-clara" },
       { label: "Café menu", to: "/roastery-cafe#menu" },
+    ],
+  },
+  {
+    slug: "most-of-your-cup-is-water",
+    title: "Most of your cup is water, so start with the tap",
+    kicker: "Brewing",
+    date: "22 September 2026",
+    iso: "2026-09-22",
+    minutes: 4,
+    image: "carafe",
+    alt: "Glass carafe of water on a pale stone table with a long shadow in the sun",
+    summary: "A customer in the south of the country sent back a bag that tasted of chalk. The coffee was fine. We asked for a bottle of her water.",
+    body: [
+      {
+        paragraphs: [
+          "We brewed the returned bag at the bar and it tasted the way it should. Then we brewed it again with water from her kitchen, which she had kindly posted in an old juice bottle. There it was: flat, dull, a little like licking a blackboard.",
+          "Filter coffee is far more water than coffee. If the water has an opinion, you will taste it.",
+        ],
+      },
+      {
+        heading: "What the minerals do",
+        paragraphs: [
+          "Water is never only water. A little calcium and magnesium helps it pull flavour out of the grounds. Carbonate does something else: it soaks up acid. In a dark roast you may not miss it. In a light roast the acidity is the red currant and the white peach, and hard water rubs them out.",
+          "Water with nothing in it is not the answer either. Distilled water makes a cup that is sharp and oddly hollow, as if somebody had left the middle out.",
+        ],
+        quote: "In a light roast the acidity is the red currant, and hard water rubs it out.",
+      },
+      {
+        heading: "A test that costs one bottle",
+        paragraphs: [
+          "Look inside your kettle. If the bottom is white and rough, your water is hard. Buy one bottle of still water with a low mineral content on the label, brew the same coffee twice and taste the two cups side by side. No difference? Then forget this article and enjoy your tap.",
+          "If the bottled cup wins, a filter jug is cheaper than a year of bottles and does most of the job. Change the cartridge when the packet says so. In Oslo the tap water is soft, so at the bar we filter it for taste and leave the minerals alone.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Brewing questions", to: "/faq" },
+      { label: "Pour over guide", to: "/brew-guides/pour-over-light-roast" },
+    ],
+  },
+  {
+    slug: "what-the-colour-of-a-bean-tells-you",
+    title: "What the colour of a bean tells you, and what it hides",
+    kicker: "Roasting",
+    date: "8 September 2026",
+    iso: "2026-09-08",
+    minutes: 4,
+    image: "bean-colours",
+    alt: "Four coffee beans in a row on white paper, from pale yellow to nearly black",
+    summary: "Four beans on a sheet of paper explain our job better than any speech. They also show why we do not trust our eyes.",
+    body: [
+      {
+        paragraphs: [
+          "We keep a strip of paper by the roaster with beans glued to it. Pale yellow, cinnamon, chestnut, nearly black. Children on school visits always want to know which one is the good one. The honest answer is that they could all be the same bean, photographed a few minutes apart.",
+        ],
+      },
+      {
+        heading: "From hay to chestnut",
+        paragraphs: [
+          "Green coffee turns yellow first, while it is still drying out and smells of warm hay. Then it browns, the way bread crust browns, and hundreds of new aromas appear. Around chestnut comes first crack. We stop shortly after. Go on, and the surface darkens, turns shiny with oil and starts to taste of the fire instead of the farm.",
+        ],
+      },
+      {
+        heading: "Why we grind before we judge",
+        paragraphs: [
+          "The outside of a bean is a poor witness. Roast too fast and you get a handsome brown shell around a pale, grassy middle. So we grind a sample from every batch, press it flat in a dish and compare that colour with the whole beans. The closer the two are, the more evenly the heat has travelled.",
+          "Naturals confuse the eye even more. Because the fruit dried on the bean, they come out of the drum patchy, some light and some dark. The first time we roasted Arbe Hills we nearly threw the batch away. It was delicious.",
+        ],
+        quote: "Roast too fast and you get a handsome brown shell around a pale, grassy middle.",
+      },
+      {
+        heading: "How to use this at home",
+        paragraphs: [
+          "Do not buy coffee by its shade in the bag. Look for a dry, matt surface with no oil on it, and for a roast date. Then bite one bean in half. If it snaps cleanly and is the same brown all the way through, somebody was paying attention.",
+        ],
+      },
+    ],
+    related: [
+      { label: "What first crack sounds like", to: "/journal/what-first-crack-sounds-like" },
+      { label: "Arbe Hills", to: "/coffees/arbe-hills" },
+    ],
+  },
+  {
+    slug: "let-your-coffee-cool-down",
+    title: "Let it cool: the best sip is rarely the first one",
+    kicker: "Tasting",
+    date: "25 August 2026",
+    iso: "2026-08-25",
+    minutes: 3,
+    image: "black-cup",
+    alt: "White cup of black coffee on a marble worktop with window light and long blue shadows",
+    summary: "We poured one coffee for eight guests and asked them to do nothing for ten minutes. It was harder than it sounds.",
+    body: [
+      {
+        paragraphs: [
+          "On a slow Thursday we put eight cups of Karogoto on the long table and handed out pencils. Taste now, taste at five minutes, taste at ten. Write one word each time. Nobody was told what to look for.",
+          "The first column was almost empty. Hot, wrote five of them. Strong, wrote two. One person had drawn a small flame.",
+        ],
+      },
+      {
+        heading: "What turned up at five minutes",
+        paragraphs: [
+          "Then the pencils started moving. Berries. Jam. Something like tea. Very hot coffee mostly tells you that it is very hot, and your tongue is too busy to report anything else. As the cup cools, the sweetness steps forward and the acidity gets a shape you can name.",
+          "At ten minutes the list was longer still, and three people had changed their mind about liking it. Two for the better, one for the worse.",
+        ],
+        quote: "Very hot coffee mostly tells you that it is very hot.",
+      },
+      {
+        heading: "Cooling is also a test",
+        paragraphs: [
+          "There is a reason we taste every batch twice, once warm and once nearly cold. Heat covers mistakes. A roast that was rushed turns harsh and dry as it cools, while a good one only gets quieter. If your coffee is pleasant at room temperature, somebody did their job.",
+        ],
+      },
+      {
+        heading: "Try it tomorrow",
+        paragraphs: [
+          "Use a wide cup, so it cools sooner. Take one sip straight away, then go and find your keys, feed the cat, answer one message. Come back and taste again. You have not wasted the first five minutes. You have skipped the worst part.",
+        ],
+      },
+    ],
+    related: [
+      { label: "Karogoto AA", to: "/coffees/karogoto-aa" },
+      { label: "How to taste at a cupping", to: "/journal/how-to-taste-coffee-at-a-cupping" },
     ],
   },
 ];

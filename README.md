@@ -24,7 +24,7 @@ Every page is pre-rendered to static HTML. The basket lives in the browser's loc
 npm install
 npm run dev                          # http://localhost:5313
 npm run build                        # type check, build and pre-render into dist
-npm run prepare:images -- <folder>   # original photos to WebP in src/assets/img
+npm run prepare:images -- <folder>   # original photos to WebP in src/assets/img, add names to redo only those
 ```
 
 ## License

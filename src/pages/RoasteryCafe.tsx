@@ -87,7 +87,7 @@ export default function RoasteryCafe() {
             </dl>
             <ArrowLink to="/journal/how-to-taste-coffee-at-a-cupping" className="hover:text-periwinkle">How to taste without feeling silly</ArrowLink>
           </div>
-          <Photo drift={0.8} name="cups" alt="Cups lined up for tasting: beans, fresh grounds and brewed coffee" className="aspect-4/5 max-lg:max-h-130 max-lg:w-full" />
+          <Photo drift={0.95} name="cups" alt="Cups lined up for tasting: beans, fresh grounds and brewed coffee" className="aspect-4/5 max-lg:w-full max-lg:max-w-110" />
         </div>
       </section>
 

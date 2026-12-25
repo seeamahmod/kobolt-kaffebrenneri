@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { guideMeta, type Guide } from "../data/guides";
 import { Photo } from "./Img";
 
-export const GuideCard = ({ guide }: { guide: Guide }) => (
-  <article className="flex flex-col gap-5">
+export const GuideCard = ({ guide, className = "" }: { guide: Guide; className?: string }) => (
+  <article className={`flex flex-col gap-5 ${className}`}>
     <Link to={`/brew-guides/${guide.slug}`} aria-hidden="true" tabIndex={-1}>
       <Photo name={guide.image} alt={guide.alt} className="aspect-424/288" />
     </Link>

@@ -25,8 +25,10 @@ export const approach = {
 export const roasts = {
   eyebrow: "02 · On the roaster this week",
   title: "Light roast coffee beans, fresh from Tuesday’s batch",
-  featured: ["gedeb-halo-beriti", "karogoto-aa", "el-diviso-pink-bourbon"],
+  order: ["gedeb-halo-beriti", "karogoto-aa", "el-diviso-pink-bourbon", "arbe-hills", "serra-clara", "los-cedros-honey", "la-loma", "murambi-hill", "kirimara-peaberry"],
   box: {
+    /** The box sits behind this many coffees. */
+    after: 3,
     label: "Tasting box",
     title: "Three origins, 3 x 100 g, one tasting card",
     text: "The easiest way to find your favourite light roast. NOK 279 with free shipping.",
@@ -64,7 +66,6 @@ export const visit = {
 export const guidesIntro = {
   eyebrow: "06 · Brew guides",
   title: "How to brew light roast coffee at home",
-  featured: ["inverted-aeropress", "cleaner-french-press", "light-roast-espresso"],
 };
 
 export const review = {

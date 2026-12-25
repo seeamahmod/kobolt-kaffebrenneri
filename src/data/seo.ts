@@ -43,6 +43,8 @@ const guideMeta: Record<string, [title: string, description: string]> = {
   "pour-over-light-roast": ["Pour over recipe for light roast coffee", "Three pours, one swirl and three minutes. Our bar recipe for light roast pour over, with a brew ratio calculator, step timer and fixes for slow brews."],
   "iced-filter-coffee": ["Iced filter coffee recipe, brewed over ice", "Brew light roast hot over ice in under three minutes and keep all the fruit. Recipe, calculator and step timer, and why we prefer it to cold brew."],
   "moka-pot-light-roast": ["Moka pot recipe for light roast coffee", "Make moka pot coffee that does not taste burnt: hot water in the base, low heat and an early stop. With a brew ratio calculator and a step timer."],
+  "chemex-light-roast": ["Chemex recipe for light roast coffee", "A Chemex recipe for two: 30 g of coffee, 480 g of water and a coarse grind for the thick paper. With a ratio calculator, step timer and quick fixes."],
+  "pour-over-for-four": ["Large pour over recipe for four people", "Brew one big pot of light roast that stays sweet. Dose, grind and pour sizes for a large pour over, with a calculator and a timer for every step."],
 };
 
 const articleDescriptions: Record<string, [title: string, description: string]> = {
@@ -51,6 +53,9 @@ const articleDescriptions: Record<string, [title: string, description: string]> 
   "a-price-agreed-before-the-harvest": ["Fixed coffee prices, agreed before harvest", "Why we agree on a fixed price with coffee growers before picking starts, and what that did for a drying patio at one farm in Santa Bárbara, Honduras."],
   "the-grinder-matters-more-than-the-brewer": ["Coffee grinder or brewer: what to buy first", "Eleven of twelve guests preferred a plastic cone with fresh grounds. Why a burr grinder changes your coffee more than an expensive brewer ever will."],
   "a-small-defence-of-milk": ["Milk in light roast coffee: a small defence", "Light roast bars have a reputation for frowning at milk. We think the skill is in the match, and share how we make a cortado with a round Brazilian."],
+  "most-of-your-cup-is-water": ["Water for coffee: does your tap matter?", "Hard water flattens a light roast. What minerals do in the cup, a simple test with one bottle, and when a filter jug is worth buying for your coffee."],
+  "what-the-colour-of-a-bean-tells-you": ["Coffee bean colour and roast level explained", "From pale yellow to nearly black: what the colour of a coffee bean says about the roast, why the inside matters more, and what to look for at home."],
+  "let-your-coffee-cool-down": ["Why coffee tastes better as it cools down", "Eight guests, eight cups and ten minutes of waiting. Why very hot coffee hides its flavour, and what sweetness and acidity do as a light roast cools."],
 };
 
 const originOf = (c: (typeof coffees)[number]) => `${c.region}, ${c.country}`;
@@ -71,7 +76,7 @@ const topics: PageMeta[] = [
   { path: "/brewing-gear", title: "Coffee brewing gear: grinders and drippers", description: "Drippers, presses, a hand grinder, a scale and the cobalt mug from the café. Nine pieces of brewing gear we use on the bar, and the order to buy them." },
   { path: "/gift-cards", title: "Coffee gift cards for beans and courses", description: "Write a name and a message, choose an amount and see the card change as you type. Good for light roast coffee, brewing gear and barista courses." },
   { path: "/roastery-cafe", title: "Roastery café in Grünerløkka, Oslo", description: "Opening hours, menu and directions for the Kobolt roastery café in Grünerløkka, with free cupping every Saturday at 11 and evening barista courses." },
-  { path: "/brew-guides", title: "Brew guides for light roast coffee at home", description: "Six brew guides for AeroPress, French press, espresso, pour over, iced filter and moka pot, each with a brew ratio calculator and a step timer.", jsonLd: [listLd("Brew guides", guides.map((g) => g.title))] },
+  { path: "/brew-guides", title: "Brew guides for light roast coffee at home", description: "Eight brew guides for AeroPress, French press, espresso, pour over, Chemex, iced filter and moka pot, each with a ratio calculator and a step timer.", jsonLd: [listLd("Brew guides", guides.map((g) => g.title))] },
   ...guides.map((g) => ({
     path: `/brew-guides/${g.slug}`,
     title: guideMeta[g.slug][0],

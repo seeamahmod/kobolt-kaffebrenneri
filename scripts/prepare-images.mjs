@@ -1,11 +1,11 @@
-// node scripts/prepare-images.mjs <originals folder>
+// node scripts/prepare-images.mjs <originals folder> [name ...]   With names, only those photos are made again.
 // Turns the original photos into WebP in src/assets/img (full size plus a phone size) and writes the size manifest.
 import sharp from "sharp";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const from = process.argv[2];
+const [from, ...only] = process.argv.slice(2);
 if (!from) throw new Error("Pass the folder with the original photos");
 const out = fileURLToPath(new URL("../src/assets/img/", import.meta.url));
 const PHONE = 860;
@@ -92,6 +92,36 @@ const kit = (name) =>
     [[80, 3670, 350, 180], 44, false],
   ]);
 
+/** Turns the turquoise glass server cobalt, reflections included. */
+async function tealToCobalt(file) {
+  const img = sharp(file).removeAlpha();
+  const { width, height } = await img.metadata();
+  const px = await img.raw().toBuffer();
+  for (let p = 0; p < px.length; p += 3) {
+    const [r, g, b] = [px[p], px[p + 1], px[p + 2]];
+    const a = ramp((Math.min(g, b) - r) / Math.max(g, b, 1), 0.03, 0.22);
+    if (!a) continue;
+    const light = 0.2 * r + 0.5 * g + 0.3 * b;
+    [0.3, 0.44, 1.06].forEach((c, k) => {
+      px[p + k] = Math.min(255, px[p + k] * (1 - a) + (light * c + r * 0.25) * a);
+    });
+  }
+  return sharp(px, { raw: { width, height, channels: 3 } });
+}
+
+/** The middle four beans of the row, pale to dark, with clear paper on both sides. */
+async function beanRow(file) {
+  const turned = await sharp(file).rotate(270).toBuffer();
+  const area = { left: 490, top: 170, width: 2230, height: 2060 };
+  const paper = await sharp(await sharp(turned).extract({ ...area, height: 500 }).toBuffer()).stats();
+  const [r, g, b] = paper.channels.map((c) => Math.round(c.mean));
+  // The sides fade into plain paper, so no shadow of the next bean is left.
+  const fade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${area.width}" height="${area.height}"><defs><linearGradient id="f"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".016" stop-color="#fff"/><stop offset=".984" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#f)"/></svg>`);
+  const row = await sharp(turned).extract(area).ensureAlpha().composite([{ input: fade, blend: "dest-in" }]).png().toBuffer();
+  const sheet = await sharp(row).extend({ left: 260, right: 260, background: { r, g, b, alpha: 1 } }).png().toBuffer();
+  return sharp(await sharp(sheet).flatten({ background: { r, g, b } }).png().toBuffer());
+}
+
 const at = (name) => join(from, name);
 const photo = (name) => async () => sharp(at(name));
 const crop = (name, left, top, size) => async () => sharp(at(name)).extract({ left, top, width: size, height: size });
@@ -126,22 +156,30 @@ const jobs = {
   "gear-dripper": [square(() => kit(at("v60-kit.jpg")), 1372, 2500, 1700), 1000],
   "gear-grinder": [square(() => kit(at("v60-kit.jpg")), 750, 1250, 2000), 1000],
   moka: [() => moka(at("moka.jpg")), 1400],
-  "v60-kit": [async () => (await kit(at("v60-kit.jpg"))).extract({ left: 0, top: 1200, width: 3072, height: 3000 }), 1400],
+  "pour-over-kit": [async () => (await orangeToCobalt(at("pour-over-kit.jpg"), () => true, [[[1130, 730, 170, 90], 40, true], [[215, 1625, 150, 100], 36, false]])).extract({ left: 0, top: 383, width: 2400, height: 1800 }), 1400],
+  chemex: [async () => sharp(at("chemex.jpg")).extract({ left: 0, top: 1873, width: 2400, height: 1800 }), 1400],
+  "steel-dripper": [async () => (await tealToCobalt(at("steel-dripper.jpg"))).extract({ left: 0, top: 600, width: 2400, height: 1800 }), 1400],
   iced: [photo("iced.jpg"), 1400],
   cups: [photo("cups.jpg"), 1400],
   cortado: [photo("cortado.jpg"), 1400],
-  portafilters: [photo("portafilters.jpg"), 1400],
+  "cups-row": [async () => sharp(at("cups.jpg")).rotate(270), 1920],
+  "portafilters-row": [async () => sharp(at("portafilters.jpg")).rotate(270), 1920],
+  carafe: [photo("carafe.jpg"), 1920],
+  "bean-colours": [() => beanRow(at("bean-colours.jpg")), 1920],
+  "black-cup": [async () => sharp(at("black-cup.jpg")).extract({ left: 0, top: 580, width: 2400, height: 1800 }), 1920],
   "origin-hands": [photo("origin-hands.png"), 1400],
   "barista-bar": [photo("barista-bar.png"), 1400],
 };
 
 await mkdir(out, { recursive: true });
-const manifest = {};
+const manifestFile = fileURLToPath(new URL("../src/data/image-manifest.json", import.meta.url));
+const manifest = only.length ? JSON.parse(await readFile(manifestFile, "utf8")) : {};
 for (const [name, [open, width]] of Object.entries(jobs)) {
+  if (only.length && !only.includes(name)) continue;
   const full = await (await open()).resize({ width, kernel: "lanczos3" }).sharpen(name === "cafe" ? { sigma: 0.8 } : { sigma: 0.4 }).png().toBuffer();
   const info = await sharp(full).webp({ quality: 80 }).toFile(join(out, `${name}.webp`));
   if (width > PHONE) await sharp(full).resize({ width: PHONE }).webp({ quality: 76 }).toFile(join(out, `${name}-phone.webp`));
   manifest[name] = { width: info.width, height: info.height };
   console.log(name, info.width, info.height, Math.round(info.size / 1024) + " kB");
 }
-await writeFile(fileURLToPath(new URL("../src/data/image-manifest.json", import.meta.url)), JSON.stringify(manifest, null, 2) + "\n");
+await writeFile(manifestFile, JSON.stringify(manifest, null, 2) + "\n");

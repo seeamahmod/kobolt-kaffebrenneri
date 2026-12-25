@@ -43,7 +43,7 @@ const EmptyBasket = () => (
       </div>
     </div>
     <div className="aspect-4/3 overflow-hidden rounded-card">
-      <Img name="cups" alt="Three white cups with beans, grounds and black coffee" className="size-full object-cover" />
+      <Img name="cups-row" alt="Three white cups with beans, grounds and black coffee" className="size-full object-cover" />
     </div>
   </section>
 );

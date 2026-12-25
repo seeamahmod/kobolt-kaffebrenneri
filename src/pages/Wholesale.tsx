@@ -59,7 +59,7 @@ export default function Wholesale() {
         <p>We roast for cafés, offices and shops across Norway. You get the same bags as everyone else, a fixed delivery day and a trainer with muddy shoes and strong opinions.</p>
       </PageIntro>
       <section aria-label="Who we roast for" className="wrap grid items-start gap-10 pb-18 md:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-24 lg:pb-32">
-        <Photo priority drift={0.85} name="barista-bar" alt="Barista in a dark apron working at an espresso machine with grinders full of beans" className="aspect-4/3 lg:sticky lg:top-28 lg:aspect-4/5" position="object-[38%_50%]" />
+        <Photo priority drift={0.95} name="barista-bar" alt="Barista in a dark apron working at an espresso machine with grinders full of beans" className="aspect-4/3 lg:sticky lg:top-28 lg:aspect-4/5" position="object-[38%_50%]" />
         <ul>
           {wholesaleTypes.map((t) => (
             <li key={t.id} className="flex flex-col gap-3 border-t border-line py-9 last:border-b">
