@@ -7,7 +7,7 @@ import { nok } from "../lib/money";
 import { oneOf, useQuery } from "../lib/useQuery";
 
 const sorts: Record<string, { label: string; by: (a: Coffee, b: Coffee) => number }> = {
-  shelf: { label: "As on the shelf", by: () => 0 },
+  shelf: { label: "Shelf order", by: () => 0 },
   low: { label: "Price, low to high", by: (a, b) => a.price - b.price },
   high: { label: "Price, high to low", by: (a, b) => b.price - a.price },
   bright: { label: "Brightest first", by: (a, b) => b.profile.acidity - a.profile.acidity || a.profile.body - b.profile.body },

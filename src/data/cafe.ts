@@ -67,7 +67,7 @@ export const courses: Course[] = [
 ];
 
 export const directions = [
-  { by: "Tram", text: "Lines 11 and 12 stop on Thorvald Meyers gate, a couple of minutes away on foot." },
+  { by: "Tram", text: "Trams run through Grünerløkka. Check Ruter for the line and stop on the day you travel." },
   { by: "On foot", text: "About 25 minutes from Oslo S. Follow the river Akerselva north and turn right at Grünerløkka." },
   { by: "Bike", text: "There are racks along the street, and a pump behind the bar if you need one." },
   { by: "Step-free", text: "The door is level with the pavement and there is an accessible toilet on the ground floor." },
