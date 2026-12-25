@@ -1,0 +1,138 @@
+{
+  "hero": {
+    "width": 1536,
+    "height": 1024
+  },
+  "cafe": {
+    "width": 2560,
+    "height": 1707
+  },
+  "barista": {
+    "width": 1024,
+    "height": 1536
+  },
+  "hands": {
+    "width": 1024,
+    "height": 1280
+  },
+  "portrait": {
+    "width": 1024,
+    "height": 1024
+  },
+  "aeropress": {
+    "width": 1280,
+    "height": 1024
+  },
+  "french-press": {
+    "width": 1280,
+    "height": 1024
+  },
+  "espresso": {
+    "width": 1280,
+    "height": 1024
+  },
+  "bag-white": {
+    "width": 1024,
+    "height": 1280
+  },
+  "bag-pale": {
+    "width": 1024,
+    "height": 1280
+  },
+  "bag-black": {
+    "width": 1024,
+    "height": 1280
+  },
+  "bag-cobalt": {
+    "width": 1024,
+    "height": 1280
+  },
+  "bag-clay": {
+    "width": 1024,
+    "height": 1280
+  },
+  "bag-sage": {
+    "width": 1024,
+    "height": 1280
+  },
+  "bag-sand": {
+    "width": 1024,
+    "height": 1280
+  },
+  "bag-rose": {
+    "width": 1024,
+    "height": 1280
+  },
+  "bag-lilac": {
+    "width": 1024,
+    "height": 1280
+  },
+  "gear-press": {
+    "width": 860,
+    "height": 860
+  },
+  "gear-server": {
+    "width": 860,
+    "height": 860
+  },
+  "gear-scale": {
+    "width": 860,
+    "height": 860
+  },
+  "gear-french-press": {
+    "width": 860,
+    "height": 860
+  },
+  "gear-mug": {
+    "width": 860,
+    "height": 860
+  },
+  "gear-kettle": {
+    "width": 860,
+    "height": 860
+  },
+  "gear-moka": {
+    "width": 1000,
+    "height": 1000
+  },
+  "gear-dripper": {
+    "width": 1000,
+    "height": 1000
+  },
+  "gear-grinder": {
+    "width": 1000,
+    "height": 1000
+  },
+  "moka": {
+    "width": 1400,
+    "height": 764
+  },
+  "v60-kit": {
+    "width": 1400,
+    "height": 1367
+  },
+  "iced": {
+    "width": 1400,
+    "height": 1757
+  },
+  "cups": {
+    "width": 1400,
+    "height": 1854
+  },
+  "cortado": {
+    "width": 1400,
+    "height": 1867
+  },
+  "portafilters": {
+    "width": 1400,
+    "height": 1854
+  },
+  "origin-hands": {
+    "width": 1400,
+    "height": 2100
+  },
+  "barista-bar": {
+    "width": 1400,
+    "height": 1055
+  }
+}

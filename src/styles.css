@@ -1,0 +1,140 @@
+@import "lenis/dist/lenis.css";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "tailwindcss";
+
+@theme {
+  /* 1366 = first desktop breakpoint, where the 1320 container sits with 23px margins */
+  --breakpoint-desk: 85.375rem;
+  --breakpoint-nav: 70rem;
+
+  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", sans-serif;
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-paper: #f2f2ef;
+  --color-stone: #e7e9e3;
+  --color-line: #d6d8d2;
+  --color-ink: #16191f;
+  --color-ink-line: #2c3038;
+  --color-slate: #5c6270;
+  --color-ash: #9aa0ac;
+  --color-cobalt: #2f4a9e;
+  --color-cobalt-deep: #263d85;
+  --color-cobalt-line: #5a71b6;
+  --color-cobalt-field: #7a8dc6;
+  --color-frost: #d9e0ee;
+  --color-frost-deep: #b6c1da;
+  --color-periwinkle: #8ea2d8;
+  --color-alert: #a3321f;
+
+  --color-bean-green: #93a173;
+  --color-bean-yellow: #c9a865;
+  --color-bean-roast: #a96b3f;
+
+  --radius-card: 4px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; background: var(--color-paper); }
+  body { overflow-x: clip; font-family: var(--font-sans); color: var(--color-ink); font-size: 16px; line-height: 1.5; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  ::selection { background: var(--color-cobalt); color: white; }
+  /* Bricolage changes shape with its size, exactly as in the design file. */
+  .font-display { font-optical-sizing: auto; }
+}
+
+/* Content container: 1320px from 1366 up, fluid padding below. */
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 768px) { padding-inline: 32px; }
+  @media (width >= 1024px) { padding-inline: 40px; }
+  @media (width >= 1366px) { padding-inline: 0; }
+}
+
+/* The design uses 128px above and below most sections. */
+@utility section-y {
+  padding-block: 72px;
+  @media (width >= 768px) { padding-block: 96px; }
+  @media (width >= 1024px) { padding-block: 128px; }
+}
+
+@utility eyebrow {
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility heading-xl {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 5.6vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@utility heading-lg {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  @media (width < 1024px) { text-wrap: balance; }
+}
+
+@utility heading-md {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@utility heading-sm {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* First crack: each letter jumps like a bean in the drum. The animation starts with the first paint. */
+@keyframes crack {
+  0% { opacity: 0; transform: translateY(34%) scale(0.7) rotate(var(--tilt)); }
+  45% { opacity: 1; transform: translateY(var(--jump)) scale(1.03) rotate(calc(var(--tilt) * -0.5)); }
+  72% { transform: translateY(2%) scale(0.995) rotate(0deg); }
+  86% { transform: translateY(calc(var(--jump) * 0.16)); }
+  100% { opacity: 1; transform: none; }
+}
+html.fx .crack { animation: crack 0.62s cubic-bezier(0.3, 0.7, 0.4, 1) var(--wait) both; }
+
+@keyframes drift { to { transform: translateX(-50%); } }
+html.fx .marquee { animation: drift 46s linear infinite; }
+html.fx .marquee:hover { animation-play-state: paused; }
+
+@keyframes tick { 0% { transform: translateY(-70%); opacity: 0; } 100% { transform: none; opacity: 1; } }
+html.fx .tick { animation: tick 0.3s var(--ease-out-soft); }
+
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } }
+html.fx [open] > .answer { animation: unfold 0.35s var(--ease-out-soft); }
+
+summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,16 @@
+export { ArrowRight } from "./ArrowRight";
+export { ArrowUpRight } from "./ArrowUpRight";
+export { BagShopping } from "./BagShopping";
+export { Check } from "./Check";
+export { ChevronDown } from "./ChevronDown";
+export { CircleInfo } from "./CircleInfo";
+export { Facebook } from "./Facebook";
+export { Instagram } from "./Instagram";
+export { Menu } from "./Menu";
+export { Minus } from "./Minus";
+export { Pause } from "./Pause";
+export { Play } from "./Play";
+export { Plus } from "./Plus";
+export { Trash } from "./Trash";
+export { Xmark } from "./Xmark";
+export { Youtube } from "./Youtube";
