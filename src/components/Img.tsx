@@ -3,7 +3,7 @@ import { imageFiles, type ImageName } from "../data/images";
 type ImgProps = { name: ImageName; alt: string; className?: string; priority?: boolean };
 
 export function Img({ name, alt, className, priority }: ImgProps) {
-  const { src, phone, width, height } = imageFiles(name);
+  const { src, phone, width, height, focus } = imageFiles(name);
   return (
     <picture className="contents">
       {phone && <source media="(max-width: 700px)" srcSet={phone} />}
@@ -12,7 +12,7 @@ export function Img({ name, alt, className, priority }: ImgProps) {
         width={width}
         height={height}
         alt={alt}
-        className={className}
+        className={className} style={focus ? { objectPosition: focus } : undefined}
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
         fetchPriority={priority ? "high" : undefined}

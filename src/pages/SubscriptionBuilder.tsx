@@ -102,7 +102,7 @@ export default function SubscriptionBuilder() {
         <Builder plan={plan} taste={oneOf(query.get("taste"), tasteIds, "surprise")} grind={oneOf(query.get("grind"), grindIds, "whole")} set={set} />
       </section>
       <section className="section-y wrap grid items-center gap-12 lg:grid-cols-[minmax(0,488fr)_minmax(0,736fr)] lg:gap-24">
-        <Photo drift={0.8} name="bag-white" alt="White Kobolt bag on a stone block, ready to ship" className="aspect-4/5 max-lg:max-h-130 max-lg:w-full" />
+        <Photo drift={0.8} name="bag-white" position="object-[50%_36%]" alt="White Kobolt bag on a stone block, ready to ship" className="aspect-4/5 max-lg:max-h-130 max-lg:w-full" />
         <div className="flex flex-col gap-10">
           <h2 className="heading-lg">From our Monday to your Thursday</h2>
           <ol>
